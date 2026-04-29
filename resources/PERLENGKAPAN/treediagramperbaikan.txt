@@ -1,0 +1,261 @@
+SIMASBUK/
+│
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │
+│   │   │   ├── Auth/
+│   │   │   │   ├── AuthController.php
+│   │   │   │   ├── RegisterController.php
+│   │   │   │   └── LoginHistoryController.php
+│   │   │   │
+│   │   │   ├── Dashboard/
+│   │   │   │   ├── DashboardController.php        ← unified dashboard (cek actor)
+│   │   │   │
+│   │   │   ├── Master/
+│   │   │   │   ├── EventController.php
+│   │   │   │   ├── ProgramController.php          ← CORE ENGINE
+│   │   │   │   └── AddressController.php
+│   │   │   │
+│   │   │   ├── Account/
+│   │   │   │   ├── UserController.php             ← unified user
+│   │   │   │   ├── MemberController.php
+│   │   │   │   └── EmployeeController.php
+│   │   │   │
+│   │   │   ├── Asset/
+│   │   │   │   ├── BrandController.php            ← rename dari merk
+│   │   │   │   ├── BuildingController.php
+│   │   │   │   ├── RoomController.php
+│   │   │   │   └── EquipmentController.php
+│   │   │   │
+│   │   │   ├── Letter/
+│   │   │   │   ├── LetterTypeController.php
+│   │   │   │   ├── LetterRequestController.php    ← pengajuan
+│   │   │   │   └── LetterApprovalController.php   ← approval flow
+│   │   │   │
+│   │   │   ├── Transaction/
+│   │   │   │   ├── TransactionController.php      ← core handler
+│   │   │   │   │
+│   │   │   │   ├── CashController.php
+│   │   │   │   ├── BazisController.php
+│   │   │   │   ├── QurbanController.php
+│   │   │   │   ├── DonationController.php
+│   │   │   │   ├── SalaryController.php
+│   │   │   │   └── LendingController.php
+│   │   │   │
+│   │   │   ├── Publication/
+│   │   │   │   ├── ArticleController.php
+│   │   │   │   └── CommentController.php
+│   │   │   │
+│   │   │   ├── Report/
+│   │   │   │   ├── DailyReportController.php
+│   │   │   │   ├── MonthlyReportController.php
+│   │   │   │   ├── AnnualReportController.php
+│   │   │   │   └── CashflowReportController.php
+│   │   │   │
+│   │   │   ├── Me/                                 ← SELF SERVICE (UNIFIED)
+│   │   │   │   ├── DashboardController.php
+│   │   │   │   ├── TransactionController.php
+│   │   │   │   └── LetterController.php
+│   │   │   │
+│   │   │   └── Landing/
+│   │   │       ├── HomeController.php
+│   │   │       ├── ArticleController.php
+│   │   │       ├── CategoryController.php
+│   │   │       ├── TagController.php
+│   │   │       ├── AboutController.php
+│   │   │       └── ContactController.php
+│   │   │
+│   │   ├── Middleware/
+│   │   │   ├── Authenticate.php
+│   │   │   ├── AccountMiddleware.php          ← pengganti role
+│   │   │   └── ActorMiddleware.php            ← actor:member / employee
+│   │
+│   ├── Models/
+│   │   ├── User.php                          ← AUTH UTAMA
+│   │   │
+│   │   ├── Member.php
+│   │   ├── Employee.php
+│   │   │
+│   │   ├── Address.php
+│   │   │
+│   │   ├── Event.php
+│   │   ├── Program.php                      ← CORE ENGINE
+│   │   │
+│   │   ├── Brand.php
+│   │   ├── Building.php
+│   │   ├── Room.php
+│   │   ├── Equipment.php
+│   │   │
+│   │   ├── Letter.php
+│   │   ├── LetterType.php
+│   │   ├── LetterRequest.php
+│   │   ├── LetterApproval.php
+│   │   │
+│   │   ├── Transaction.php                 ← SINGLE ENGINE
+│   │   ├── TransactionDetail.php
+│   │   │
+│   │   ├── Article.php
+│   │   ├── Comment.php
+│   │   │
+│   │   └── LoginHistory.php
+│
+│   ├── Services/
+│   │   ├── AuthService.php
+│   │   │
+│   │   ├── Transaction/
+│   │   │   ├── TransactionService.php
+│   │   │   ├── CashService.php
+│   │   │   ├── BazisService.php
+│   │   │   ├── QurbanService.php
+│   │   │   ├── DonationService.php
+│   │   │   ├── SalaryService.php
+│   │   │   └── LendingService.php
+│   │   │
+│   │   ├── Letter/
+│   │   │   ├── LetterService.php
+│   │   │   └── ApprovalService.php
+│   │   │
+│   │   ├── EventService.php
+│   │   └── PublicationService.php
+│
+│   ├── Listeners/
+│   │   └── LogSuccessfulLogin.php
+│
+│   ├── Providers/
+│   │   ├── AppServiceProvider.php
+│   │   └── EventServiceProvider.php
+│
+├── database/
+│   ├── migrations/
+│   │   ├── 000_users.php
+│   │   ├── 001_members.php
+│   │   ├── 002_employees.php
+│   │   ├── 003_addresses.php
+│   │   ├── 004_events.php
+│   │   ├── 005_programs.php
+│   │   ├── 006_assets.php
+│   │   ├── 007_letters.php
+│   │   ├── 008_transactions.php
+│   │   ├── 009_transaction_details.php
+│   │   └── 010_publications.php
+│   │
+│   └── seeders/
+│       ├── DatabaseSeeder.php
+│       ├── UserSeeder.php
+│       ├── MemberSeeder.php
+│       ├── EmployeeSeeder.php
+│       └── ProgramSeeder.php
+│
+├── routes/
+│   ├── web.php
+│   └── api.php
+│
+├── resources/
+│   └── views/
+│       │
+│       ├── layouts/
+│       │   ├── app_public.blade.php
+│       │   ├── app_user.blade.php
+│       │   ├── app_me.blade.php              ← unified member+employee
+│       │   │
+│       │   ├── partials/
+│       │   │   ├── head.blade.php
+│       │   │   ├── script.blade.php
+│       │   │   └── alert.blade.php
+│       │   │
+│       │   ├── navigation/
+│       │   │   ├── public-navbar.blade.php
+│       │   │   ├── public-sidebar.blade.php
+│       │   │   ├── user-navbar.blade.php
+│       │   │   ├── user-sidebar.blade.php
+│       │   │   ├── me-navbar.blade.php
+│       │   │   └── me-sidebar.blade.php
+│       │
+│       ├── auth/
+│       │   ├── login.blade.php
+│       │   ├── register.blade.php
+│       │   └── forgot_password.blade.php
+│       │
+│       ├── public/
+│       │   ├── home/
+│       │   ├── article/
+│       │   ├── about/
+│       │   └── contact/
+│       │
+│       ├── user/   (EMPLOYEE AREA)
+│       │   │
+│       │   ├── dashboard/
+│       │   │   └── index.blade.php
+│       │   │
+│       │   ├── master/
+│       │   │   ├── event/
+│       │   │   ├── program/
+│       │   │   └── address/
+│       │   │
+│       │   ├── account/
+│       │   │   ├── user/
+│       │   │   ├── member/
+│       │   │   └── employee/
+│       │   │
+│       │   ├── asset/
+│       │   │   ├── brand/
+│       │   │   ├── building/
+│       │   │   ├── room/
+│       │   │   └── equipment/
+│       │   │
+│       │   ├── letter/
+│       │   │   ├── type/
+│       │   │   ├── request/
+│       │   │   └── approval/
+│       │   │
+│       │   ├── transaction/
+│       │   │   ├── cash/
+│       │   │   ├── bazis/
+│       │   │   ├── qurban/
+│       │   │   ├── donation/
+│       │   │   ├── salary/
+│       │   │   └── lending/
+│       │   │
+│       │   ├── publication/
+│       │   │   ├── article/
+│       │   │   └── comment/
+│       │   │
+│       │   ├── report/
+│       │   │   ├── daily/
+│       │   │   ├── monthly/
+│       │   │   ├── annual/
+│       │   │   └── cashflow/
+│       │   │
+│       │   └── components/
+│       │
+│       ├── me/   (SELF SERVICE)
+│       │   │
+│       │   ├── dashboard/
+│       │   │   └── index.blade.php
+│       │   │
+│       │   ├── transactions/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   └── show.blade.php
+│       │   │
+│       │   ├── letters/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   └── show.blade.php
+│       │   │
+│       │   └── components/
+│       │
+│       └── errors/
+│           ├── 403.blade.php
+│           ├── 404.blade.php
+│           └── 500.blade.php
+│
+├── public/
+│   ├── dist/
+│   ├── plugins/
+│   └── uploads/
+│
+├── storage/
+├── tests/
+└── .env

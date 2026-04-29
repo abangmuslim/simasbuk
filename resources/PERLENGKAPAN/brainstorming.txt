@@ -1,0 +1,117 @@
+
+tolong buatkan diagram tree atau diagram pohon untuk aplikasi KESKEL (kesejahteraan keluarga) di smkn1 karang baru bagi para guru dan tendik dengan kriteria berikut:
+- apk dibuat dengan laravel 12 dan menggunakan standar CMS, artinya akan ada 3 sisi yaitu: sisiumum (sebelum login) sejenis landing page, sisi user (admin dan petugas), dan sisi aanggota.
+- untuk akun dengan role admin dan petugas diambil dari tabel user di db yang akan dibedakan dengan menggunakan atribut (kolom) role (admin dan petugas), sedangkan akun petani diambil dari tabel petani sehingga jalur masuk (route) baik itu file bladenya, controller, dan routenya di web pasti harus beda.
+- landingpage atau default route "/" menggunakan standar cms dan terdapat navbar yang berisi menu navbar standar dan ada 2 tombol login, yaitu: 'login user' dan 'login petani' 
+- semua penamaan file dibuat berdasarkan menu yang saya lampirkan di foto sesuai indonesian spelling, termasuk model dan controller, misalnya: ControllerPetani, ControllerUser dll. 
+- jangan menggunakan underscore, misalnya: controller_petani, saya tidak suka pakai underscore. 
+- semua file pendukung tolong dibuat pathnya pada diagram tree, misal authcontroller, kernel, atau apapun itu yang memang perlu dibuat baik di app, view, maupun public. 
+- saya ingin membuat apk ini menggunakan asset dari template Admin LTE. yang hanya akan menggambil 2 folder utamnya, yaitu: dist dan plugginnya yang langsung saya copastkan di folder public. 
+- untuk migrasi saya buat pada 1 file saja dengan nama 'migrasiapk'.
+- untuk seeder akan dibuat dalam 1 file juga, dengan nama 'seedeerapk'.
+
+saya pertegas lagi  mengenai hak akses pada 3 zona yaitu:
+
+
+resources/
+│
+├─ views/
+│  │
+│  │  
+│  ├─ user/                     ← zona user yaitu diakses menggunakan akun user (username dan password) dair tabel user di db
+│  │  │
+│  │  ├─ templateuser/				← layout untuk role user (admin dan petugas)
+│  │  │  ├─ templateuser.php      
+│  │  │  ├─ sidebaruser.php      
+│  │  │  └─ navbaruser.php        
+│  │  │
+│  │  ├─ user/                  ← logic CRUD user (tapi untuk role petugas menu ini ditiadakan baik disidebar maupun di navbar)
+│  │  │  ├─ index.php      
+│  │  │  ├─ create.php      
+│  │  │  ├─ edit.php      
+│  │  │  └─ show.php        
+│  │  │
+│  │  ├─ jabatan/
+│  │  │  ├─ index.php      
+│  │  │  ├─ create.php      
+│  │  │  ├─ edit.php      
+│  │  │  └─ show.php        
+│  │  │
+│  │  ├─ pangkat/
+│  │  │  ├─ index.php      
+│  │  │  ├─ create.php      
+│  │  │  ├─ edit.php      
+│  │  │  └─ show.php        
+│  │  │
+│  │  ├─ status/
+│  │  │  ├─ index.php      
+│  │  │  ├─ create.php      
+│  │  │  ├─ edit.php      
+│  │  │  └─ show.php        
+│  │  │
+│  │  ├─ iuran/
+│  │  │  ├─ index.php      
+│  │  │  ├─ create.php      
+│  │  │  ├─ edit.php      
+│  │  │  └─ show.php        
+│  │  │
+│  │  ├─ komentar/
+│  │  │  ├─ index.php      
+│  │  │  ├─ create.php      
+│  │  │  ├─ edit.php      
+│  │  │  └─ show.php        
+│  │  │
+│  │  ├─ anggota/
+│  │  │  ├─ index.php      
+│  │  │  ├─ create.php      
+│  │  │  ├─ edit.php      
+│  │  │  └─ show.php        
+│  │  │
+│  │  ├─ setoran/
+│  │  │  ├─ index.php      
+│  │  │  ├─ create.php      
+│  │  │  ├─ edit.php      
+│  │  │  └─ show.php        
+│  │  │
+│  │  ├─ pembayaran/
+│  │  │  ├─ index.php      
+│  │  │  ├─ create.php      
+│  │  │  ├─ edit.php      
+│  │  │  └─ show.php        
+│  │  │
+│  │  ├─ laporan/
+│  │  │  ├─ daftarlaporan.php
+│  │  │  └─ cetaklaporan.php
+│  │  │
+│  │  ├─ dashboardadmin.php     ← dashboard utama untuk admin (ada kelola user)
+│  │  └─ dashboardpetugas.php    ← dashboard utama untuk petugas tidak boleh ada kolola user (sehingga petugas tidak bisa seenaknya mengelola user)
+│  │
+│  ├─ peminjam/                 ← zona anggota yaitu diakses menggunakan akun anggota (username dan password) dair tabel anggota di db
+│  │  │
+│  │  ├─ templatepeminjam/				← layout untuk role peminjam
+│  │  │  ├─ templatepeminjam.php      
+│  │  │  ├─ sidebarpeminjam.php      
+│  │  │  └─ navbarpeminjam.php        
+│  │  │
+│  │  ├─ user/
+│  │  │  ├─ dashboardpeminjam.php      
+│  │  │  ├─ tambahpeminjaman.php      
+│  │  │  ├─ riwayatpeminjaman.php      
+│  │  │  └─ prosespeminjaman.php           
+│  │
+│  ├─ notfound.php           ← halaman notfound untuk akun peminjam dan user (admin dan petugas) yang sudah login
+│  │
+│  └─ landing/                  ← zona umum (pengunjung) yaitu diakses langsung tanpa membuatuhkan akun (username dan password)
+│     ├─ home.php               ← halaman utama portal (daftar artikel)
+│     ├─ detilalat.php          ← halaman detail artikel
+│     ├─ kategori.php           ← daftar artikel per kategori
+│     ├─ tentang.php            ← halaman tentang CMS
+│     ├─ kontak.php             ← halaman kontak (opsional)
+│     ├─ 404.php                ← halaman notfound untuk semua role yang belum login (public)
+│     └─ proseskomentar.php     ← logic komentar publik (insert & tampil)
+
+
+
+
+Tanggal jenis Keterangan Masuk Keluar Saldo
+Tanggal	Bantuan	Keterangan	Masuk	Keluar	Saldo

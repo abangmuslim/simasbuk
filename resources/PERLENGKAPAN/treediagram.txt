@@ -1,0 +1,102 @@
+SIGEBER/
+│
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── controllerlanding.php
+│   │   │   ├── controllerloginuser.php
+│   │   │   ├── controllerloginpetani.php
+│   │   │   ├── controllerdashboardadmin.php
+│   │   │   ├── controllerdashboardpetugas.php
+│   │   │   ├── controllerdashboardpetani.php
+│   │   │   ├── controlleruser.php
+│   │   │   ├── controllerpetani.php
+│   │   │   ├── controllerlokasi.php
+│   │   │   ├── controllerracunsida.php
+│   │   │   ├── controllermusim.php
+│   │   │   ├── controllertahap.php
+│   │   │   ├── controllerkomoditi.php
+│   │   │   ├── controlleragen.php
+│   │   │   ├── controllerpanen.php
+│   │   │   ├── controllerbudidaya.php
+│   │   │   └── controllerlaporan.php
+│   │   │
+│   │   ├── Middleware/
+│   │   │   ├── middlewareadmin.php
+│   │   │   ├── middlewarepetugas.php
+│   │   │   └── middlewarepetani.php
+│   │   │
+│   │   └── Kernel.php
+│   │
+│   ├── Models/
+│   │   ├── user.php
+│   │   ├── petani.php
+│   │   ├── lokasi.php
+│   │   ├── racunsida.php
+│   │   ├── musim.php
+│   │   ├── tahap.php
+│   │   ├── komoditi.php
+│   │   ├── agen.php
+│   │   ├── panen.php
+│   │   ├── budidaya.php
+│   │   └── laporan.php
+│   │
+│   └── Providers/
+│
+├── database/
+│   ├── migrations/
+│   │   └── migrasiapk.php
+│   │
+│   └── seeders/
+│       └── seedeerapk.php
+│
+├── resources/
+│   ├── views/
+│   │   ├── layout/
+│   │   │   ├── app.blade.php
+│   │   │   ├── navbar.blade.php
+│   │   │   ├── sidebaradmin.blade.php
+│   │   │   ├── sidebarpetugas.blade.php
+│   │   │   └── sidebarpetani.blade.php
+│   │   │
+│   │   ├── landing/
+│   │   │   └── index.blade.php
+│   │   │
+│   │   ├── loginuser/
+│   │   │   └── index.blade.php
+│   │   │
+│   │   ├── loginpetani/
+│   │   │   └── index.blade.php
+│   │   │
+│   │   ├── dashboardadmin/
+│   │   │   └── index.blade.php
+│   │   │
+│   │   ├── dashboardpetugas/
+│   │   │   └── index.blade.php
+│   │   │
+│   │   ├── dashboardpetani/
+│   │   │   └── index.blade.php
+│   │   │
+│   │   ├── user/
+│   │   ├── petani/
+│   │   ├── lokasi/
+│   │   ├── racunsida/
+│   │   ├── musim/
+│   │   ├── tahap/
+│   │   ├── komoditi/
+│   │   ├── agen/
+│   │   ├── panen/
+│   │   ├── budidaya/
+│   │   └── laporan/
+│   │
+│   └── css/
+│
+├── routes/
+│   └── web.php
+│
+├── public/
+│   ├── dist/        ← AdminLTE dist
+│   ├── plugins/     ← AdminLTE plugins
+│   └── index.php
+│
+└── .env
